@@ -1,51 +1,72 @@
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.Image
+
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.height
 import androidx.compose.material.Button
-import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
-import androidx.compose.material.TextField
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.scale
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavHostController
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
-import dependencies.DBClient
-import dependencies.MyViewModel
-import org.jetbrains.compose.resources.painterResource
+import androidx.compose.ui.unit.sp
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import org.jetbrains.compose.ui.tooling.preview.Preview
-
-import expectactual.composeapp.generated.resources.Res
-import expectactual.composeapp.generated.resources.compose_multiplatform
-import expectactual.composeapp.generated.resources.firstimg
-import expectactual.composeapp.generated.resources.hello_worlds
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.KoinContext
-import org.koin.compose.koinInject
-import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.annotation.KoinExperimentalAPI
-import util.NetworkError
-import util.onError
-import util.onSuccess
+
 
 @OptIn(KoinExperimentalAPI::class)
 @Composable
 @Preview
 fun App(
-   // batteryManager: BatteryManager,
+    prefs: DataStore<Preferences>
+) {
+
+    val scope = rememberCoroutineScope()
+    val counter by prefs.data
+        .map {
+        val counterKey = intPreferencesKey("counter")
+        it[counterKey] ?: 0
+    }.collectAsState(0)
+
+    MaterialTheme {
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Button(
+                onClick = {
+                    scope.launch {
+                        prefs.edit { dataStore ->
+                            val counterKey = intPreferencesKey("counter")
+                            dataStore[counterKey] = counter + 1
+                        }
+                    }
+                }
+            ){
+                Text("Click to Increase No")
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+            Text(counter.toString())
+        }
+    }
+
+}
+/*@OptIn(KoinExperimentalAPI::class)
+@Composable
+@Preview
+fun App(
+    // batteryManager: BatteryManager,
     client: InsultCensorClient
 ) {
     MaterialTheme {
@@ -93,7 +114,7 @@ fun App(
 
                     client.censorWords(unsortedText)
                         .onSuccess {
-                          cersoredText = it
+                            cersoredText = it
                         }
                         .onError {
                             errorMsg = it
@@ -137,7 +158,7 @@ fun App(
             }
         }*/
     }
-}
+}*/
 
 /*
 Column (

@@ -1,14 +1,11 @@
 package com.plcoding.expectactual
 
 import App
-import BatteryManager
-import InsultCensorClient
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.remember
-import io.ktor.client.engine.okhttp.OkHttp
-import networking.createHttpClient
+import datastore.createDataStore
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -16,10 +13,15 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             App(
+                prefs = remember {
+                    createDataStore(applicationContext)
+                }
+            )
+            /*App(
                 client = remember {
                     InsultCensorClient(createHttpClient(OkHttp.create()))
                 }
-            )
+            )*/
             /*App(
                 batteryManager = remember {
                     BatteryManager(applicationContext)
