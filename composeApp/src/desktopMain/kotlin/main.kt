@@ -17,7 +17,7 @@ fun main()  {
             title = "ExpectActual",
         ) {
            App(
-               prefs = prefs
+              /// prefs = prefs
            )
         }
     }

@@ -6,9 +6,9 @@ import networking.createHttpClient
 
 fun MainViewController() = ComposeUIViewController {
     App(
-        prefs = remember {
+        /*prefs = remember {
             createDataStore()
-        }
+        }*/
     )
 }
 

@@ -40,6 +40,8 @@ kotlin {
             implementation(libs.koin.android)
             implementation(libs.koin.androidx.compose)
             implementation(libs.ktor.client.okhttp)
+
+            implementation(libs.androidx.core.splashscreen)
         }
 
         commonMain.dependencies {
@@ -54,9 +56,17 @@ kotlin {
             implementation(compose.components.uiToolingPreview)
             implementation(libs.koin.compose)
             implementation(libs.koin.compose.viewmodel)
-            implementation(libs.lifecycle.viewmodel)
+
             implementation(libs.navigation.compose)
             implementation(libs.bundles.ktor)
+
+            implementation(libs.lifecycle.viewmodel)
+            implementation(libs.lifecycle.viewmodel.compose)
+
+         //   api(libs.moko.permissions)
+                // api(libs.moko.permissions.compose)
+
+            implementation(libs.kotlinx.datetime)
 
         }
 
